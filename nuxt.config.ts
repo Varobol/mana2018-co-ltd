@@ -10,11 +10,7 @@ export default defineNuxtConfig({
     '@nuxt/icon',
   ],
   ssr: false,
-  icon: {
-    aliases: {
-      home: 'i-heroicons-home',
-    },
-  },
+
   colorMode: {
     preference: 'light'
   },
