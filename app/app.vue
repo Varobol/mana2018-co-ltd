@@ -1,6 +1,7 @@
 <script setup lang="ts">
-
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+
+const route = useRoute()
 const showButton = ref(false)
 const scrollToTop = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -22,7 +23,7 @@ useHead({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: 'https://failfast.blob.core.windows.net/upload/webmana/Logo_manaForm.png' },
+    { rel: 'icon', href: 'https://failfast.blob.core.windows.net/upload/webmana/Logo_manaForm.png' }
   ],
   htmlAttrs: {
     lang: 'en'
@@ -32,23 +33,30 @@ useHead({
 useSeoMeta({
   ogImage: 'https://failfast.blob.core.windows.net/upload/webmana/Logo_manaForm.png',
   twitterImage: 'https://failfast.blob.core.windows.net/upload/webmana/Logo_manaForm.png',
-  twitterCard: 'summary_large_image',
+  twitterCard: 'summary_large_image'
 })
 </script>
 
 <template>
-  <AppHeader />
+  <AppHeader v-if="!route.meta.hideAppChrome" />
 
   <UMain>
     <NuxtPage />
-    <div v-if="showButton" class="fixed bottom-40 right-4 z-50">
-      <UButton icon="i-lucide-arrow-up" color="gray" @click="scrollToTop">
+    <div
+      v-if="showButton"
+      class="fixed bottom-40 right-4 z-50"
+    >
+      <UButton
+        icon="i-lucide-arrow-up"
+        color="gray"
+        @click="scrollToTop"
+      >
         Top
       </UButton>
     </div>
   </UMain>
 
-  <AppFooter />
+  <AppFooter v-if="!route.meta.hideAppChrome" />
 
   <UNotifications />
 </template>
