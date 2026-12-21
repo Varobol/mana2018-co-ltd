@@ -10,7 +10,7 @@
       <div class="wrap nav">
         <a
           class="brand"
-          href="#top"
+          href="/"
           aria-label="Mana 2018"
         >
           <img
@@ -80,6 +80,7 @@
             <a
               class="video-link"
               href="#company-video"
+              @click="playCompanyVideo"
             >
               <span
                 class="play-mark"
@@ -117,6 +118,7 @@
           class="company-video"
         >
           <video
+            ref="companyVideo"
             controls
             playsinline
             preload="metadata"
@@ -124,7 +126,7 @@
             aria-label="Mana 2018 corporate film"
           >
             <source
-              :src="asset('mana-2018-original-voice-edited.mp4')"
+              :src="asset('mana-2018-mobile-compatible.mp4')"
               type="video/mp4"
             >
             {{ t('เบราว์เซอร์ของคุณไม่รองรับวิดีโอนี้', 'Your browser does not support this video.') }}
@@ -469,6 +471,13 @@ const t = (th: string, en: string) => (isEn.value ? en : th)
 
 const menuOpen = ref(false)
 const showAllTestimonials = ref(false)
+const companyVideo = ref<HTMLVideoElement | null>(null)
+
+function playCompanyVideo() {
+  companyVideo.value?.play().catch(() => {
+    // playback blocked by the browser; native controls remain available
+  })
+}
 
 function setLanguage(next: Lang) {
   lang.value = next
@@ -706,4 +715,7 @@ html {
 @media(max-width:1080px){.nav{height:66px}.menu-toggle{display:block}.nav nav{display:none;position:absolute;top:65px;left:0;right:0;background:white;padding:14px 20px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav nav.open{display:flex}.nav nav a{padding:12px;border-bottom:1px solid var(--line)}.nav nav .mobile-contact{display:block}.nav-cta{display:none}}
 @media(max-width:820px){.mana-page.lang-th .hero h1{font-size:clamp(41px,8vw,63px)}.product-photo{min-height:0;aspect-ratio:3/2}.product-photo>img{object-fit:cover;object-position:center}.featured-copy{gap:10px}.app-downloads{width:100%}.store-links{display:grid;grid-template-columns:1fr 1fr}.store-link{min-width:0}.tech-grid h3{line-height:1.45}}@media(max-width:380px){.wrap{width:calc(100% - 28px)}.featured-copy{padding:20px}.store-link{padding-inline:10px}.store-link strong{font-size:15px}.hero-actions{gap:8px}.hero-actions .primary{width:100%;justify-content:center}.app-node{font-size:12px;padding:8px 7px}.app-connector{flex-basis:11px}.testimonial-card{padding:18px}.hero h1{font-size:36px}.mana-page.lang-th .hero h1{font-size:37px}}
 @media(max-width:580px){.app-diagram{gap:3px;padding:14px 3px;min-height:75px}.app-node{font-size:12px;padding:8px 6px;white-space:nowrap;overflow-wrap:normal;flex:0 0 auto}.app-connector{flex:0 1 12px;min-width:6px}}@media(max-width:340px){.app-node{font-size:11px;padding:8px 5px}.app-diagram{gap:2px}.app-connector{flex-basis:8px}}
+/* Nuxt router scrolls to #hash using scroll-margin-top only, so offset targets below the sticky header */
+.mana-page [id]{scroll-margin-top:92px}
+@media(max-width:1080px){.mana-page [id]{scroll-margin-top:78px}}
 </style>
